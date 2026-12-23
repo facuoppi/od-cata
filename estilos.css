@@ -1,0 +1,68 @@
+@font-face{font-family:Fahkwang;font-weight:400;font-display:swap;src:url(fahkwang-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Fahkwang;font-weight:600;font-display:swap;src:url(fahkwang-latin-600-normal.woff2) format("woff2")}
+/* lila: color académico de odontología. violeta: tinta. menta: hilo dental. */
+:root{color-scheme:light;--lila:#C9B8EA;--violeta:#46287F;--rosita:#F8CBDD;--esmalte:#FFFDF8;--menta:#00806B;
+  --x:max(clamp(20px,5vw,84px),env(safe-area-inset-left));--b:max(clamp(20px,4.5vh,52px),env(safe-area-inset-bottom))}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden}
+body{background:var(--lila);color:var(--violeta);font:400 clamp(15px,1.15vw,19px)/1.55 Fahkwang,Optima,Candara,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:48px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#escena{position:fixed;inset:0;width:100%;height:100%;touch-action:none;z-index:1}
+
+#regalo{position:fixed;inset:0;height:100dvh}
+#regalo h1{position:absolute;left:var(--x);top:clamp(24px,9vh,110px);width:min(50vw,92vh);font-weight:400}
+#nombre{display:block;width:100%;overflow:visible}
+#ya{display:block;font-size:min(5.6vw,10.3vh);line-height:1.1;letter-spacing:-.025em;margin-top:.12em;white-space:nowrap}
+#fecha{text-wrap:balance;position:absolute;left:var(--x);bottom:var(--b);max-width:32em}
+#tirar{position:fixed;z-index:2;right:var(--x);bottom:var(--b);padding:0 28px;height:56px;background:var(--violeta);color:var(--esmalte);border-radius:28px;font-weight:600;font-size:1.05em}
+#tirar:hover{background:#5d3aa3}
+
+#corto{position:fixed;inset:0;height:100dvh;z-index:2;color:var(--violeta);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,6vw,110px);padding:var(--b) max(8vw,var(--x)) var(--b) var(--x);pointer-events:none}
+#corto>*{pointer-events:auto}
+#texto{position:relative;justify-self:center;width:min(100%,86dvh);aspect-ratio:1;display:grid;place-items:center;text-align:center}
+#dientes{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#dientes g{cursor:pointer}
+#dientes .d{fill:#fff;fill-opacity:.5;transition:fill-opacity .5s}
+#dientes .s{fill:none;stroke:#B79FE0;stroke-width:3;stroke-linecap:round;opacity:.55}
+#dientes .lleno .d{fill-opacity:1}
+#dientes .lleno .s{opacity:1}
+#dientes g:hover .d{fill-opacity:.8}
+#letras{position:relative;width:62%;pointer-events:none}
+#letras button{pointer-events:auto}
+#titulo{font-weight:400;font-size:min(3.9vw,7.2vh);line-height:1.06;letter-spacing:-.03em}
+#bajada{font-size:clamp(17px,1.5vw,24px);margin:1em auto 0;max-width:20em;text-wrap:balance}
+#pantalla{position:relative;height:min(86dvh,900px);aspect-ratio:9/16;border-radius:22px;background:var(--lila);overflow:hidden}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .5s}
+.anda #video{opacity:1}
+#play{position:absolute;inset:0;width:100%;color:var(--violeta);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:clamp(20px,1.7vw,27px)}
+#play:focus-visible{outline-offset:-10px}
+#play svg{width:54%;overflow:visible;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+#play:hover svg{transform:scale(1.07) rotate(-3deg)}
+#play path{fill:none;stroke:var(--menta);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.anda #play{display:none}
+#play[aria-busy=true] path{opacity:.35}
+#play[aria-busy=true]{cursor:progress}
+#candado{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:14px;color:var(--violeta)}
+#candado label{font-size:1.2em;line-height:1.35;text-wrap:balance}
+#clave{font:inherit;font-size:max(16px,1em);width:100%;height:52px;padding:0 16px;border:2px solid var(--violeta);border-radius:14px;background:var(--esmalte);color:var(--violeta)}
+#candado button{height:52px;border-radius:26px;background:var(--violeta);color:var(--esmalte);font-weight:600}
+#error{position:absolute;inset:auto 0 0;padding:16px 20px;background:var(--esmalte);color:var(--violeta)}
+#error button{min-height:0;padding:0;text-decoration:underline}
+
+@media(max-aspect-ratio:1/1){
+  #regalo h1{top:max(5vh,env(safe-area-inset-top));width:min(calc(100vw - 2*var(--x)),50vh)}
+  #ya{font-size:min(9.8vw,5.5vh)}
+  #fecha{bottom:calc(var(--b) + 72px);font-size:14px}
+  #tirar{left:var(--x)}
+  #corto{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);justify-items:center;gap:18px;padding:max(20px,env(safe-area-inset-top)) 16px var(--b)}
+  #texto{display:block;width:100%;aspect-ratio:auto;text-align:left}
+  #letras{width:100%}
+  #dientes{position:static;display:block;height:auto;margin-bottom:12px}
+  #titulo{font-size:min(9vw,5.6vh)}
+  #bajada{font-size:16px;margin:.5em 0 0;max-width:none}
+  #pantalla{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:16px}
+}
+@media(max-height:480px){#fecha{display:none}}

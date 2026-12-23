@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Od. Cata</title>
+<meta name="claude:search" content="Página de regalo por la recibida de Cata como odontóloga. Un hilo dental escribe su nombre y ata una muela en 3D; al tirar del hilo, la muela se abre, vuela papel picado y aparece un corto con saludos de familia y amigos.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Hay un regalo para vos. Tirá del hilo.">
+<meta property="og:title" content="Od. Cata">
+<meta property="og:description" content="Hay un regalo para vos. Tirá del hilo.">
+<meta name="theme-color" content="#C9B8EA">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<main id="regalo">
+  <h1>
+    <span class="oculto">Cata</span>
+    <svg id="nombre" viewBox="40 100 560 285" aria-hidden="true">
+      <defs>
+        <mask id="m" maskUnits="userSpaceOnUse" x="-100" y="-100" width="4000" height="1000">
+          <g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round">
+            <path id="trazo" d="M217 169C200 142 177 128 149 128C95 128 59 182 59 248C59 318 95 362 149 362C192 362 230 340 250 308C254 270 272 252 296 252C312 252 322 257 330 262C322 257 312 252 296 252C266 252 250 278 250 308C250 340 266 362 288 362C308 362 324 345 330 320L330 252L330 335C330 352 338 362 352 362C375 362 396 350 402 325L402 205L402 335C402 352 415 362 436 362C458 362 471 346 475 320C475 278 491 252 521 252C537 252 547 257 555 262C547 257 537 252 521 252C491 252 475 278 475 308C475 340 491 362 513 362C533 362 549 345 555 320L555 252L555 335C555 354 561 363 574 363C640 363 700 250 860 262C1060 278 1100 420 1500 330"/>
+            <path id="barra" d="M377 255.500L439 255.500"/>
+          </g>
+        </mask>
+      </defs>
+      <g mask="url(#m)" fill="none" stroke-linecap="round" id="hilo"></g>
+    </svg>
+    <span id="ya">ya es odontóloga</span>
+  </h1>
+  <p id="fecha">Lunes 21 de diciembre de 2026<br>Facultad de Odontología, UNC</p>
+</main>
+<button id="tirar" type="button">Tirá del hilo</button>
+
+<section id="corto" hidden aria-labelledby="titulo">
+  <div id="texto">
+    <svg id="dientes" aria-hidden="true"></svg>
+    <div id="letras">
+    <h2 id="titulo">Catalina Martin,<br>odontóloga</h2>
+    <p id="bajada">Esto es para vos, de parte de todos los que te queremos.</p>
+    </div>
+  </div>
+  <div id="pantalla">
+    <video id="video" playsinline></video>
+    <button id="play" type="button">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M66 58C66 42 76 38 90 46L156 86C169 94 169 106 156 114L90 154C76 162 66 158 66 142Z"/></svg>
+      <span id="rotulo">Ver el corto</span>
+    </button>
+    <form id="candado" hidden>
+      <label for="clave">Este corto es privado. Escribí la clave para verlo.</label>
+      <input id="clave" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <button type="submit">Abrir</button>
+      <p id="mal" role="alert" hidden>Esa clave no es. Fijate que estén todas las palabras.</p>
+    </form>
+    <p id="error" hidden>El video no cargó. Revisá la conexión y <button type="button" id="reintentar">probá de nuevo</button>.</p>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
